@@ -97,3 +97,17 @@ th{font-weight:700;color:var(--mut);font-size:14px}
 .cards span{font-size:14px;color:var(--mut);line-height:1.5;display:block;margin-top:4px}
 .cards em{font-style:normal;font-size:13px;color:var(--acc);font-weight:700}
 #map{width:100%;height:auto;display:block;margin:20px 0}
+
+/* supplementary chapters */
+:root{--sup:light-dark(#b45309,#f5a742);--sup2:light-dark(#fff7ed,#2b1d0c)}
+.side a.supl em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:700;color:var(--sup);border:1px solid var(--sup);border-radius:99px;padding:0 7px;align-self:center}
+.side a.supl span{color:var(--sup);font-weight:700}
+.side a.supl[aria-current=page]{background:var(--sup2);color:var(--sup)}
+.side .legend{font-size:12.5px;color:var(--mut);margin:22px 10px 0;line-height:1.5}
+.side .legend em{font-style:normal;color:var(--sup);font-weight:700}
+.supbar{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;background:var(--sup2);border:1px solid var(--sup);border-radius:10px;padding:10px 14px;margin-bottom:22px;font-size:15px}
+.supbar b{color:var(--sup)}
+.doc.sup h1,.doc.sup .crumb{color:var(--sup)}
+.doc.sup .lab h3{color:var(--sup)}
+.cards a.supc{border-color:var(--sup);background:var(--sup2)}
+.cards a.supc em{color:var(--sup)}

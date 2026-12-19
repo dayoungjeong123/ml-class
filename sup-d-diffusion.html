@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>보충 D. 확산 모델 · 기계학습입문 노트</title>
+<meta name="claude:search" content="기계학습입문 수업을 정리한 교재형 학습 노트. 선형회귀부터 VAE까지 12개 장을 기본 설명과 대학생 수준 심화로 읽고, 슬라이더와 버튼으로 직접 움직여 보는 실험이 장마다 들어 있다. 왼쪽 목차가 있는 문서 사이트 형태.">
+<meta name="description" content="기계학습입문 수업을 정리한 교재형 학습 노트. 선형회귀부터 VAE까지 12개 장을 기본 설명과 대학생 수준 심화로 읽고, 슬라이더와 버튼으로 직접 움직여 보는 실험이 장마다 들어 있다. 왼쪽 목차가 있는 문서 사이트 형태.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="index.html"><i aria-hidden="true"></i>기계학습입문 노트</a>
+ <div class="lvl" role="group" aria-label="설명 수준"><button data-lv="hs" aria-pressed="true">기본</button><button data-lv="college" aria-pressed="false">심화(대학생)</button></div>
+</header>
+<details class="menu"><summary>목차 열기</summary><nav class="side" aria-label="목차">
+<h4>들어가며</h4><a href="index.html"><span>·</span>한 장의 지도</a>
+<h4>기초 · 보충</h4><a class="supl" href="sup-a-probability.html"><span>A</span>확률과 가설<em>보충</em></a><a class="supl" href="sup-b-correlation.html"><span>B</span>상관과 인과<em>보충</em></a>
+<h4>파트 I · 맞히는 AI</h4><a href="ch01-regression.html"><span>1</span>선형회귀</a><a href="ch02-gd.html"><span>2</span>경사하강법</a><a href="ch03-logistic.html"><span>3</span>로지스틱 회귀</a><a href="ch04-mlp.html"><span>4</span>다층 퍼셉트론(MLP)과 역전파</a><a href="ch05-cnn.html"><span>5</span>합성곱 신경망(CNN)</a><a href="ch06-rnn.html"><span>6</span>순환 신경망(RNN)</a>
+<h4>전환점</h4><a href="ch07-gen.html"><span>7</span>맞히는 AI에서 만드는 AI로</a><a class="supl" href="sup-c-montecarlo.html"><span>C</span>몬테카를로와 샘플링<em>보충</em></a>
+<h4>파트 II · 만드는 AI</h4><a href="ch08-boltzmann.html"><span>8</span>홉필드 네트워크와 볼츠만 머신</a><a href="ch09-rbm.html"><span>9</span>제한된 볼츠만 머신(RBM)</a><a href="ch10-pca.html"><span>10</span>주성분분석(PCA)</a><a href="ch11-gan.html"><span>11</span>GAN</a><a href="ch12-vae.html"><span>12</span>VAE</a><a class="supl" href="sup-d-diffusion.html" aria-current="page"><span>D</span>확산 모델<em>보충</em></a>
+<p class="legend"><em>보충</em> 표시는 내 필기에 없어서 따로 더한 장이에요.</p>
+</nav></details>
+<div class="layout">
+<nav class="side" aria-label="목차">
+<h4>들어가며</h4><a href="index.html"><span>·</span>한 장의 지도</a>
+<h4>기초 · 보충</h4><a class="supl" href="sup-a-probability.html"><span>A</span>확률과 가설<em>보충</em></a><a class="supl" href="sup-b-correlation.html"><span>B</span>상관과 인과<em>보충</em></a>
+<h4>파트 I · 맞히는 AI</h4><a href="ch01-regression.html"><span>1</span>선형회귀</a><a href="ch02-gd.html"><span>2</span>경사하강법</a><a href="ch03-logistic.html"><span>3</span>로지스틱 회귀</a><a href="ch04-mlp.html"><span>4</span>다층 퍼셉트론(MLP)과 역전파</a><a href="ch05-cnn.html"><span>5</span>합성곱 신경망(CNN)</a><a href="ch06-rnn.html"><span>6</span>순환 신경망(RNN)</a>
+<h4>전환점</h4><a href="ch07-gen.html"><span>7</span>맞히는 AI에서 만드는 AI로</a><a class="supl" href="sup-c-montecarlo.html"><span>C</span>몬테카를로와 샘플링<em>보충</em></a>
+<h4>파트 II · 만드는 AI</h4><a href="ch08-boltzmann.html"><span>8</span>홉필드 네트워크와 볼츠만 머신</a><a href="ch09-rbm.html"><span>9</span>제한된 볼츠만 머신(RBM)</a><a href="ch10-pca.html"><span>10</span>주성분분석(PCA)</a><a href="ch11-gan.html"><span>11</span>GAN</a><a href="ch12-vae.html"><span>12</span>VAE</a><a class="supl" href="sup-d-diffusion.html" aria-current="page"><span>D</span>확산 모델<em>보충</em></a>
+<p class="legend"><em>보충</em> 표시는 내 필기에 없어서 따로 더한 장이에요.</p>
+</nav>
+<main class="doc sup">
+<article>
+<div class="supbar"><b>보충 D</b><span>내 수업 필기·실습 코드에는 없던 주제라 따로 더한 장이에요.</span></div>
+<p class="crumb">보충 D</p>
+<h1>확산 모델</h1>
+<p class="lede">그림에 잡음을 조금씩 섞는 과정을 거꾸로 되돌리는 법을 배워, 잡음에서 그림을 만든다</p>
+<p class="meta">보충 장 · 다른 수강생 교재의 목차를 보고 빠진 주제를 채움</p>
+<p>지금 쓰이는 이미지 생성 AI 대부분의 바탕이 확산 모델이에요. 아이디어는 두 방향으로 나뉘어요.</p>
+<h2>앞으로: 잡음 섞기 (학습 없음)</h2>
+<p>그림에 아주 작은 잡음을 섞고, 또 섞고를 수백~천 번 반복하면 마지막엔 그림은 사라지고 잡음만 남아요. 이 과정은 정해진 규칙대로 잡음을 더할 뿐이라 <b>배울 게 없어요</b>. 게다가 중간 단계를 하나씩 밟지 않고 원하는 단계로 한 번에 건너뛸 수도 있어요.</p>
+<div class="eq">x<sub>t</sub> = √ᾱ<sub>t</sub> · x<sub>0</sub> + √(1 − ᾱ<sub>t</sub>) · ε, &nbsp; ε ~ N(0, 1)<small>ᾱ<sub>t</sub>는 1에서 0으로 줄어드는 수. t가 커질수록 원래 그림 x<sub>0</sub>의 몫은 줄고 잡음 ε의 몫이 커져요.</small></div>
+<h2>뒤로: 섞인 잡음 맞히기 (여기만 학습)</h2>
+<p>어려운 건 잡음에서 그림으로 돌아오는 길이에요. 2020년 DDPM은 이 문제를 아주 단순한 과제로 바꿨어요. 신경망에게 <b>"이 흐린 그림에 섞인 잡음이 뭐였는지 맞혀 봐"</b>만 시키면 돼요.</p>
+<div class="eq">손실 = ‖ ε − ε<sub>θ</sub>(x<sub>t</sub>, t) ‖²<small>정답(섞은 잡음)과 예측의 차이를 제곱해서 줄이기. 1장 선형회귀와 같은 모양의 목적함수예요.</small></div>
+<p>학습이 끝나면 순수한 잡음에서 시작해, 예측한 잡음을 조금씩 빼면서 한 걸음씩 되돌아가면 그림이 나타나요. 오른쪽 실험에서 직접 볼 수 있어요.</p>
+<p class="like"><b>앞에서 배운 것과의 연결.</b> VAE(12장)가 인코더를 학습해서 데이터를 정규분포 쪽으로 보냈다면, 확산 모델은 그 자리를 학습 없는 잡음 섞기로 바꿨어요. GAN(11장)처럼 두 신경망이 줄다리기하며 흔들리지도 않고, 볼츠만 머신(8장)처럼 계산할 수 없는 Z에 막히지도 않아요. <b>학습이 안정적</b>이라는 게 빠르게 퍼진 가장 큰 이유예요.</p>
+<p class="mut">Sohl-Dickstein 등(2015)이 처음 제안했고, Ho 등(2020)의 DDPM으로 GAN에 견줄 만한 품질이 나오면서 이미지 생성의 중심이 됐어요.</p>
+<div class="lab"><h3>직접 해 보기: 잡음 섞기와 되돌리기</h3><svg id="dfSvg" viewBox="0 0 320 320" role="img" aria-label="점들이 잡음으로 흩어졌다가 다시 모양을 찾아가는 모습" style="max-width:360px;margin:0 auto"></svg>
+<div class="ctl"><label for="dfT">앞으로 가기: 단계 t</label><input id="dfT" type="range" min="0" max="50" step="1" value="0"><output id="dfTo"></output></div>
+<div class="btns"><button id="dfGen" class="go">잡음에서 새로 만들기</button><button id="dfReset">데이터 보기</button></div>
+<div class="stat"><div><span>원래 그림의 몫 √ᾱ<sub>t</sub></span><b class="big" id="dfA"></b></div><div><span>지금 보이는 것</span><b class="big" id="dfMode" style="font-size:20px"></b></div></div>
+<p class="mut" style="font-size:14px">점 하나하나가 2차원 "그림" 하나라고 생각해 보세요. 데이터는 하트 모양 위의 점 60개예요. 되돌리기에서는 "잡음을 완벽하게 맞히는 신경망"이 있다고 치고 그 답을 직접 계산해서 썼어요. 그래서 결과가 학습 데이터 점 위로 정확히 모여요. 실제 신경망은 근사라서 데이터 사이의 새로운 점도 만들어요.</p></div>
+<p class="hint">위쪽의 <b>심화(대학생)</b>을 켜면 이 장의 유도 과정과 행렬식이 아래에 이어져요.</p>
+<section class="adv"><span class="tag">심화 · 대학생 수준</span><h2>한 걸음 더</h2><p>앞방향은 작은 분산 β<sub>t</sub>의 가우시안 잡음을 더하는 마르코프 연쇄예요.</p>
+<div class="eq">q(x<sub>t</sub> | x<sub>t−1</sub>) = N(√(1 − β<sub>t</sub>) x<sub>t−1</sub>, β<sub>t</sub> I), &nbsp; ᾱ<sub>t</sub> = Π<sub>s≤t</sub>(1 − β<sub>s</sub>) ⇒ q(x<sub>t</sub> | x<sub>0</sub>) = N(√ᾱ<sub>t</sub> x<sub>0</sub>, (1 − ᾱ<sub>t</sub>) I)</div>
+<p>역방향 p<sub>θ</sub>(x<sub>t−1</sub> | x<sub>t</sub>)도 가우시안으로 두고 ELBO를 최대화하면, 각 단계의 KL 항이 평균의 차이로 정리되고 결국 잡음 예측의 제곱 오차가 돼요(DDPM의 단순화된 목적함수). 확산 모델은 인코더가 고정된, 층이 아주 많은 VAE로 볼 수 있어요.</p>
+<p>예측한 잡음은 데이터 분포의 <b>스코어</b>(로그확률의 기울기)와 비례해요.</p>
+<div class="eq">∇<sub>x</sub> log q(x<sub>t</sub>) ≈ −ε<sub>θ</sub>(x<sub>t</sub>, t) / √(1 − ᾱ<sub>t</sub>)<small>그래서 되돌리기는 "확률이 높아지는 쪽으로 조금 이동 + 잡음 약간"을 반복하는 랑주뱅 동역학, 즉 에너지 기반 모델(8장)의 샘플링과 같은 그림이에요.</small></div>
+<p>실험의 되돌리기는 데이터가 유한한 점 집합일 때의 최적 잡음 예측기를 썼어요. 이때 E[x<sub>0</sub> | x<sub>t</sub>]는 데이터 점들의 가중평균(가중치 ∝ exp(−‖x<sub>t</sub> − √ᾱ<sub>t</sub> d<sub>i</sub>‖² / 2(1 − ᾱ<sub>t</sub>)))이고, 결정론적인 DDIM 방식으로 x<sub>t−1</sub> = √ᾱ<sub>t−1</sub> x̂<sub>0</sub> + √(1 − ᾱ<sub>t−1</sub>) ε̂ 를 반복했어요. 이 "완벽한" 모델은 학습 데이터를 외우기만 해요. 신경망이 매끄럽게 근사하기 때문에 오히려 새로운 그림이 나온다는 점이 일반화를 생각할 거리예요.</p></section>
+<nav class="pager" aria-label="이전 다음 장"><a href="ch12-vae.html"><small>이전</small>12. VAE</a></nav>
+</article>
+<p class="foot">주제 선정은 같은 수업 수강생 최효령의 『한 권으로 완성하는 AI 리터러시: 기계학습편』 목차를 참고했고, 설명과 실험은 새로 썼어요.</p><p class="foot">수업 필기와 교수님 실습 코드를 바탕으로 정리한 학습 노트예요. 정리와 실험 페이지 제작에 Claude(Anthropic)를 활용했어요. 실험 속 데이터는 설명용 예시예요.</p>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

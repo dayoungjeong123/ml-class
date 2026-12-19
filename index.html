@@ -17,23 +17,27 @@
 </header>
 <details class="menu"><summary>목차 열기</summary><nav class="side" aria-label="목차">
 <h4>들어가며</h4><a href="index.html" aria-current="page"><span>·</span>한 장의 지도</a>
+<h4>기초 · 보충</h4><a class="supl" href="sup-a-probability.html"><span>A</span>확률과 가설<em>보충</em></a><a class="supl" href="sup-b-correlation.html"><span>B</span>상관과 인과<em>보충</em></a>
 <h4>파트 I · 맞히는 AI</h4><a href="ch01-regression.html"><span>1</span>선형회귀</a><a href="ch02-gd.html"><span>2</span>경사하강법</a><a href="ch03-logistic.html"><span>3</span>로지스틱 회귀</a><a href="ch04-mlp.html"><span>4</span>다층 퍼셉트론(MLP)과 역전파</a><a href="ch05-cnn.html"><span>5</span>합성곱 신경망(CNN)</a><a href="ch06-rnn.html"><span>6</span>순환 신경망(RNN)</a>
-<h4>전환점</h4><a href="ch07-gen.html"><span>7</span>맞히는 AI에서 만드는 AI로</a>
-<h4>파트 II · 만드는 AI</h4><a href="ch08-boltzmann.html"><span>8</span>홉필드 네트워크와 볼츠만 머신</a><a href="ch09-rbm.html"><span>9</span>제한된 볼츠만 머신(RBM)</a><a href="ch10-pca.html"><span>10</span>주성분분석(PCA)</a><a href="ch11-gan.html"><span>11</span>GAN</a><a href="ch12-vae.html"><span>12</span>VAE</a>
+<h4>전환점</h4><a href="ch07-gen.html"><span>7</span>맞히는 AI에서 만드는 AI로</a><a class="supl" href="sup-c-montecarlo.html"><span>C</span>몬테카를로와 샘플링<em>보충</em></a>
+<h4>파트 II · 만드는 AI</h4><a href="ch08-boltzmann.html"><span>8</span>홉필드 네트워크와 볼츠만 머신</a><a href="ch09-rbm.html"><span>9</span>제한된 볼츠만 머신(RBM)</a><a href="ch10-pca.html"><span>10</span>주성분분석(PCA)</a><a href="ch11-gan.html"><span>11</span>GAN</a><a href="ch12-vae.html"><span>12</span>VAE</a><a class="supl" href="sup-d-diffusion.html"><span>D</span>확산 모델<em>보충</em></a>
+<p class="legend"><em>보충</em> 표시는 내 필기에 없어서 따로 더한 장이에요.</p>
 </nav></details>
 <div class="layout">
 <nav class="side" aria-label="목차">
 <h4>들어가며</h4><a href="index.html" aria-current="page"><span>·</span>한 장의 지도</a>
+<h4>기초 · 보충</h4><a class="supl" href="sup-a-probability.html"><span>A</span>확률과 가설<em>보충</em></a><a class="supl" href="sup-b-correlation.html"><span>B</span>상관과 인과<em>보충</em></a>
 <h4>파트 I · 맞히는 AI</h4><a href="ch01-regression.html"><span>1</span>선형회귀</a><a href="ch02-gd.html"><span>2</span>경사하강법</a><a href="ch03-logistic.html"><span>3</span>로지스틱 회귀</a><a href="ch04-mlp.html"><span>4</span>다층 퍼셉트론(MLP)과 역전파</a><a href="ch05-cnn.html"><span>5</span>합성곱 신경망(CNN)</a><a href="ch06-rnn.html"><span>6</span>순환 신경망(RNN)</a>
-<h4>전환점</h4><a href="ch07-gen.html"><span>7</span>맞히는 AI에서 만드는 AI로</a>
-<h4>파트 II · 만드는 AI</h4><a href="ch08-boltzmann.html"><span>8</span>홉필드 네트워크와 볼츠만 머신</a><a href="ch09-rbm.html"><span>9</span>제한된 볼츠만 머신(RBM)</a><a href="ch10-pca.html"><span>10</span>주성분분석(PCA)</a><a href="ch11-gan.html"><span>11</span>GAN</a><a href="ch12-vae.html"><span>12</span>VAE</a>
+<h4>전환점</h4><a href="ch07-gen.html"><span>7</span>맞히는 AI에서 만드는 AI로</a><a class="supl" href="sup-c-montecarlo.html"><span>C</span>몬테카를로와 샘플링<em>보충</em></a>
+<h4>파트 II · 만드는 AI</h4><a href="ch08-boltzmann.html"><span>8</span>홉필드 네트워크와 볼츠만 머신</a><a href="ch09-rbm.html"><span>9</span>제한된 볼츠만 머신(RBM)</a><a href="ch10-pca.html"><span>10</span>주성분분석(PCA)</a><a href="ch11-gan.html"><span>11</span>GAN</a><a href="ch12-vae.html"><span>12</span>VAE</a><a class="supl" href="sup-d-diffusion.html"><span>D</span>확산 모델<em>보충</em></a>
+<p class="legend"><em>보충</em> 표시는 내 필기에 없어서 따로 더한 장이에요.</p>
 </nav>
 <main class="doc">
 <article>
 <p class="crumb">들어가며</p>
 <h1>기계학습입문, 한 장의 지도로</h1>
 <p class="lede">한 학기 수업은 두 가지 질문의 반복이었어요. 무엇을 줄일까(목적함수), 그리고 어떻게 줄일까(경사하강법). 모델 모양만 바뀌었을 뿐이에요.</p>
-<p class="meta">2026년 2학기 · 기계학습입문 수업 정리 · 12개 장</p>
+<p class="meta">2026년 2학기 · 기계학습입문 수업 정리 · 본문 12개 장 + 보충 4개 장</p>
 <svg id="map" viewBox="0 0 640 400" role="img" aria-label="수업 흐름 지도">
 <rect width="640" height="400" rx="14" fill="var(--soft)"/>
 <text x="24" y="40" font-size="14" font-weight="700" fill="var(--mut)">맞히는 AI · y = f(x)</text>
@@ -61,12 +65,15 @@
 <h2>이 노트를 읽는 법</h2>
 <p>앞 절반(1~6장)은 x를 보고 y를 맞히는 AI예요. 정답지가 있어서 틀린 만큼 고쳐요. 7장에서 방향이 바뀌고, 뒤 절반(8~12장)은 데이터가 어떻게 생겼는지(분포)를 통째로 배워서 새로 만드는 AI예요.</p>
 <p>모든 장은 기본 설명으로 시작하고, 위쪽의 <b>심화(대학생)</b>을 켜면 유도 과정과 행렬식이 이어져요. 장마다 있는 실험 상자에서 슬라이더와 버튼을 직접 움직여 보세요.</p>
+<h2>기초 · 보충</h2>
+<p class="mut">아래 <b style="color:var(--sup)">보충</b> 표시 장은 내 필기와 실습 코드에는 없던 주제예요. 같은 수업 수강생이 쓴 교재의 목차와 비교해서 빠진 부분을 새로 썼어요.</p>
+<div class="cards"><a class="supc" href="sup-a-probability.html"><em>보충 A</em><b>확률과 가설</b><span>모델은 "세상이 이렇게 돌아갈 것"이라는 가설이고, 확률은 그 가설을 얼마나 믿을지 재는 말이다</span></a><a class="supc" href="sup-b-correlation.html"><em>보충 B</em><b>상관과 인과</b><span>함께 움직인다고 해서 하나가 다른 하나의 원인은 아니다</span></a></div>
 <h2>파트 I · 맞히는 AI</h2>
 <div class="cards"><a href="ch01-regression.html"><em>1장 · 10월 초 · 실습 01</em><b>선형회귀</b><span>점들 사이를 가장 잘 지나는 직선 y = wx + b 찾기</span></a><a href="ch02-gd.html"><em>2장 · 10월 초 · 실습 01 4장</em><b>경사하강법</b><span>공식 없이도, 기울기를 보며 조금씩 내려가면 바닥(최소)에 닿는다</span></a><a href="ch03-logistic.html"><em>3장 · 10월 · 실습 02</em><b>로지스틱 회귀</b><span>직선 값을 시그모이드에 넣어 0~1 사이 확률로 바꾸기</span></a><a href="ch04-mlp.html"><em>4장 · 10/19 · 실습 03</em><b>다층 퍼셉트론(MLP)과 역전파</b><span>은닉층이 있는 로지스틱 회귀. 뉴런을 층으로 쌓으면 직선 하나로 못 푸는 문제도 푼다</span></a><a href="ch05-cnn.html"><em>5장 · 10/19~10/26 · 실습 04</em><b>합성곱 신경망(CNN)</b><span>작은 필터 하나를 그림 위로 옮겨 가며 같은 가중치를 다시 쓰는 MLP</span></a><a href="ch06-rnn.html"><em>6장 · 10/26~11/02 · 실습 05</em><b>순환 신경망(RNN)</b><span>출력 y를 다음 시간에 자기 입력으로 다시 넣어 "기억"을 만드는 신경망</span></a></div>
 <h2>전환점</h2>
-<div class="cards"><a href="ch07-gen.html"><em>7장 · 11월 초 · 전환점</em><b>맞히는 AI에서 만드는 AI로</b><span>y = f(x)를 배우던 것에서, 데이터 전체의 확률 P(x, y)를 배우는 것으로</span></a></div>
+<div class="cards"><a href="ch07-gen.html"><em>7장 · 11월 초 · 전환점</em><b>맞히는 AI에서 만드는 AI로</b><span>y = f(x)를 배우던 것에서, 데이터 전체의 확률 P(x, y)를 배우는 것으로</span></a><a class="supc" href="sup-c-montecarlo.html"><em>보충 C</em><b>몬테카를로와 샘플링</b><span>무작위로 많이 뽑으면 답에 가까워지고, 생성은 결국 분포에서 샘플을 뽑는 일이다</span></a></div>
 <h2>파트 II · 만드는 AI</h2>
-<div class="cards"><a href="ch08-boltzmann.html"><em>8장 · 11월 초 · 실습 06 #1·#2</em><b>홉필드 네트워크와 볼츠만 머신</b><span>에너지가 낮은 패턴일수록 자주 나온다. 데이터와 모델의 평균이 같아지도록 고친다</span></a><a href="ch09-rbm.html"><em>9장 · 11/09 · 실습 06 #3·#4</em><b>제한된 볼츠만 머신(RBM)</b><span>눈에 안 보이는 숨은 뉴런 h를 추가해, 데이터 뒤의 "숨은 이유"까지 배운다</span></a><a href="ch10-pca.html"><em>10장 · 11/23 · 실습 07</em><b>주성분분석(PCA)</b><span>점들이 가장 넓게 퍼지는 방향으로 축을 돌려, 숫자 여러 개를 중요한 몇 개로 줄인다</span></a><a href="ch11-gan.html"><em>11장 · 11/23 이후 · 실습 07</em><b>GAN</b><span>그리는 MLP(G)와 채점하는 MLP(D)를 서로 경쟁시킨다</span></a><a href="ch12-vae.html"><em>12장 · 12월 · 실습 07</em><b>VAE</b><span>그림을 숫자 몇 개(z)로 줄였다가 다시 그리고, z를 정돈해 두면 새 그림을 만들 수 있다</span></a></div>
+<div class="cards"><a href="ch08-boltzmann.html"><em>8장 · 11월 초 · 실습 06 #1·#2</em><b>홉필드 네트워크와 볼츠만 머신</b><span>에너지가 낮은 패턴일수록 자주 나온다. 데이터와 모델의 평균이 같아지도록 고친다</span></a><a href="ch09-rbm.html"><em>9장 · 11/09 · 실습 06 #3·#4</em><b>제한된 볼츠만 머신(RBM)</b><span>눈에 안 보이는 숨은 뉴런 h를 추가해, 데이터 뒤의 "숨은 이유"까지 배운다</span></a><a href="ch10-pca.html"><em>10장 · 11/23 · 실습 07</em><b>주성분분석(PCA)</b><span>점들이 가장 넓게 퍼지는 방향으로 축을 돌려, 숫자 여러 개를 중요한 몇 개로 줄인다</span></a><a href="ch11-gan.html"><em>11장 · 11/23 이후 · 실습 07</em><b>GAN</b><span>그리는 MLP(G)와 채점하는 MLP(D)를 서로 경쟁시킨다</span></a><a href="ch12-vae.html"><em>12장 · 12월 · 실습 07</em><b>VAE</b><span>그림을 숫자 몇 개(z)로 줄였다가 다시 그리고, z를 정돈해 두면 새 그림을 만들 수 있다</span></a><a class="supc" href="sup-d-diffusion.html"><em>보충 D</em><b>확산 모델</b><span>그림에 잡음을 조금씩 섞는 과정을 거꾸로 되돌리는 법을 배워, 잡음에서 그림을 만든다</span></a></div>
 <h2>한 학기를 세 줄로</h2>
 <p><b>모양.</b> 모든 모델의 기본 부품은 "입력에 가중치를 곱해 더하고, 시그모이드에 넣기" 하나예요. MLP·CNN·RNN은 이걸 어떻게 잇느냐의 차이예요.</p>
 <p><b>목표.</b> 맞히는 AI는 "정답과의 차이"를, 만드는 AI는 "데이터 분포와 모델 분포의 차이(KL)"를 목적함수로 삼아요.</p>

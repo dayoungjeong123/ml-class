@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>보충 C. 몬테카를로와 샘플링 · 기계학습입문 노트</title>
+<meta name="claude:search" content="기계학습입문 수업을 정리한 교재형 학습 노트. 선형회귀부터 VAE까지 12개 장을 기본 설명과 대학생 수준 심화로 읽고, 슬라이더와 버튼으로 직접 움직여 보는 실험이 장마다 들어 있다. 왼쪽 목차가 있는 문서 사이트 형태.">
+<meta name="description" content="기계학습입문 수업을 정리한 교재형 학습 노트. 선형회귀부터 VAE까지 12개 장을 기본 설명과 대학생 수준 심화로 읽고, 슬라이더와 버튼으로 직접 움직여 보는 실험이 장마다 들어 있다. 왼쪽 목차가 있는 문서 사이트 형태.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="index.html"><i aria-hidden="true"></i>기계학습입문 노트</a>
+ <div class="lvl" role="group" aria-label="설명 수준"><button data-lv="hs" aria-pressed="true">기본</button><button data-lv="college" aria-pressed="false">심화(대학생)</button></div>
+</header>
+<details class="menu"><summary>목차 열기</summary><nav class="side" aria-label="목차">
+<h4>들어가며</h4><a href="index.html"><span>·</span>한 장의 지도</a>
+<h4>기초 · 보충</h4><a class="supl" href="sup-a-probability.html"><span>A</span>확률과 가설<em>보충</em></a><a class="supl" href="sup-b-correlation.html"><span>B</span>상관과 인과<em>보충</em></a>
+<h4>파트 I · 맞히는 AI</h4><a href="ch01-regression.html"><span>1</span>선형회귀</a><a href="ch02-gd.html"><span>2</span>경사하강법</a><a href="ch03-logistic.html"><span>3</span>로지스틱 회귀</a><a href="ch04-mlp.html"><span>4</span>다층 퍼셉트론(MLP)과 역전파</a><a href="ch05-cnn.html"><span>5</span>합성곱 신경망(CNN)</a><a href="ch06-rnn.html"><span>6</span>순환 신경망(RNN)</a>
+<h4>전환점</h4><a href="ch07-gen.html"><span>7</span>맞히는 AI에서 만드는 AI로</a><a class="supl" href="sup-c-montecarlo.html" aria-current="page"><span>C</span>몬테카를로와 샘플링<em>보충</em></a>
+<h4>파트 II · 만드는 AI</h4><a href="ch08-boltzmann.html"><span>8</span>홉필드 네트워크와 볼츠만 머신</a><a href="ch09-rbm.html"><span>9</span>제한된 볼츠만 머신(RBM)</a><a href="ch10-pca.html"><span>10</span>주성분분석(PCA)</a><a href="ch11-gan.html"><span>11</span>GAN</a><a href="ch12-vae.html"><span>12</span>VAE</a><a class="supl" href="sup-d-diffusion.html"><span>D</span>확산 모델<em>보충</em></a>
+<p class="legend"><em>보충</em> 표시는 내 필기에 없어서 따로 더한 장이에요.</p>
+</nav></details>
+<div class="layout">
+<nav class="side" aria-label="목차">
+<h4>들어가며</h4><a href="index.html"><span>·</span>한 장의 지도</a>
+<h4>기초 · 보충</h4><a class="supl" href="sup-a-probability.html"><span>A</span>확률과 가설<em>보충</em></a><a class="supl" href="sup-b-correlation.html"><span>B</span>상관과 인과<em>보충</em></a>
+<h4>파트 I · 맞히는 AI</h4><a href="ch01-regression.html"><span>1</span>선형회귀</a><a href="ch02-gd.html"><span>2</span>경사하강법</a><a href="ch03-logistic.html"><span>3</span>로지스틱 회귀</a><a href="ch04-mlp.html"><span>4</span>다층 퍼셉트론(MLP)과 역전파</a><a href="ch05-cnn.html"><span>5</span>합성곱 신경망(CNN)</a><a href="ch06-rnn.html"><span>6</span>순환 신경망(RNN)</a>
+<h4>전환점</h4><a href="ch07-gen.html"><span>7</span>맞히는 AI에서 만드는 AI로</a><a class="supl" href="sup-c-montecarlo.html" aria-current="page"><span>C</span>몬테카를로와 샘플링<em>보충</em></a>
+<h4>파트 II · 만드는 AI</h4><a href="ch08-boltzmann.html"><span>8</span>홉필드 네트워크와 볼츠만 머신</a><a href="ch09-rbm.html"><span>9</span>제한된 볼츠만 머신(RBM)</a><a href="ch10-pca.html"><span>10</span>주성분분석(PCA)</a><a href="ch11-gan.html"><span>11</span>GAN</a><a href="ch12-vae.html"><span>12</span>VAE</a><a class="supl" href="sup-d-diffusion.html"><span>D</span>확산 모델<em>보충</em></a>
+<p class="legend"><em>보충</em> 표시는 내 필기에 없어서 따로 더한 장이에요.</p>
+</nav>
+<main class="doc sup">
+<article>
+<div class="supbar"><b>보충 C</b><span>내 수업 필기·실습 코드에는 없던 주제라 따로 더한 장이에요.</span></div>
+<p class="crumb">보충 C</p>
+<h1>몬테카를로와 샘플링</h1>
+<p class="lede">무작위로 많이 뽑으면 답에 가까워지고, 생성은 결국 분포에서 샘플을 뽑는 일이다</p>
+<p class="meta">보충 장 · 다른 수강생 교재의 목차를 보고 빠진 주제를 채움</p>
+<p>주사위 눈의 평균(기댓값)은 3.5예요. 실제로 던져서 평균을 내면 처음엔 들쭉날쭉하지만, 던지는 횟수가 늘수록 3.5에 가까워져요. 이게 <b>큰 수의 법칙</b>이에요.</p>
+<p>이 성질을 거꾸로 쓰면, 계산하기 어려운 값을 <b>무작위로 많이 뽑아서 어림</b>할 수 있어요. 이런 방법을 통틀어 <b>몬테카를로 방법</b>이라고 해요(카지노로 유명한 모나코의 지명에서 왔어요). 오른쪽 실험처럼 정사각형에 점을 마구 찍고 사분원 안에 든 비율에 4를 곱하면 원주율이 나와요.</p>
+<div class="eq">π ≈ 4 × (사분원 안의 점 수) ÷ (전체 점 수)<small>점이 N개면 오차는 대략 1/√N에 비례해요. 점을 100배 늘려야 오차가 10분의 1로 줄어요.</small></div>
+<p>또 하나, 평균을 여러 번 구해 그 평균들의 분포를 그리면 원래 분포가 무엇이든 종 모양(정규분포)이 되고, 뽑는 개수가 많을수록 폭이 좁아져요. 이게 <b>중심극한정리</b>예요.</p>
+<h2>거꾸로 가기가 어렵다: 샘플링</h2>
+<p>숫자들이 주어지면 히스토그램을 그리는 건 쉬워요. 세기만 하면 되니까요. 반대로 <b>분포가 주어졌을 때 그 분포를 따르는 숫자를 뽑는 것</b>은 분포가 복잡할수록 어려워요.</p>
+<p>이게 생성형 AI의 핵심 문제예요. 28×28 손글씨 그림의 분포에서 그럴듯한 그림 한 장을 뽑는 게 "생성"이니까요. 8장의 볼츠만 머신은 분배함수 Z를 계산할 수 없어서, 9장의 RBM은 <b>깁스 샘플링</b>(x → h → x를 번갈아 뽑기)으로 모델 평균을 어림했어요. 실습의 <code>RBM.gibbs()</code>로 손글씨를 만든 것도 샘플링이에요.</p>
+<p class="like"><b>정리하면</b> 생성 모델은 두 단계예요. 데이터로 분포를 배우고, 그 분포에서 샘플을 뽑는다. GAN·VAE·확산 모델은 둘째 단계를 쉽게 만드는 서로 다른 방법이에요.</p>
+<div class="lab"><h3>직접 해 보기: 점을 뿌려 원주율 구하기</h3><svg id="mcSvg" viewBox="0 0 300 300" role="img" aria-label="정사각형과 사분원 위에 찍힌 무작위 점" style="max-width:340px;margin:0 auto"></svg>
+<div class="btns"><button id="mc10">10개</button><button id="mc100" class="go">100개</button><button id="mc1000">1000개</button><button id="mcR">지우기</button></div>
+<div class="stat"><div><span>찍은 점</span><b class="big" id="mcN"></b></div><div><span>π 추정값</span><b class="big" id="mcPi"></b></div><div><span>실제 π와의 차이</span><b class="big" id="mcE"></b></div></div>
+<div id="mcHist" style="margin-top:10px"></div>
+<p class="mut" style="font-size:14px">아래 막대는 지금까지의 추정값이 어떻게 변해 왔는지 보여 줘요. 점이 늘수록 3.14 근처로 모여요.</p></div>
+<p class="hint">위쪽의 <b>심화(대학생)</b>을 켜면 이 장의 유도 과정과 행렬식이 아래에 이어져요.</p>
+<section class="adv"><span class="tag">심화 · 대학생 수준</span><h2>한 걸음 더</h2><p>몬테카를로 추정은 기댓값을 표본평균으로 바꾸는 거예요.</p>
+<div class="eq">E<sub>p</sub>[f(x)] ≈ (1/N) Σ<sub>i</sub> f(x<sub>i</sub>), &nbsp; x<sub>i</sub> ~ p, &nbsp; 표준오차 = σ<sub>f</sub> / √N</div>
+<p>직접 뽑기 어려운 분포 π(x) ∝ e<sup>−E(x)</sup>에서는 <b>마르코프 연쇄 몬테카를로(MCMC)</b>를 써요. 정상분포가 π가 되도록 이동 규칙 T를 짜는데, 충분조건이 <b>상세 균형</b>이에요.</p>
+<div class="eq">π(x) T(x → x') = π(x') T(x' → x)</div>
+<p>메트로폴리스 규칙은 대칭인 제안 분포로 x'을 제안하고 다음 확률로 받아들여요.</p>
+<div class="eq">A(x → x') = min(1, π(x')/π(x)) = min(1, e<sup>−(E(x') − E(x))</sup>)<small>π의 비율만 필요하니 분배함수 Z를 몰라도 돼요. 에너지가 낮아지면 항상 이동하고, 높아져도 가끔은 이동해서 골짜기에 갇히지 않아요.</small></div>
+<p><b>깁스 샘플링</b>은 변수 하나씩 나머지를 고정한 조건부분포에서 뽑는 MCMC로, 받아들일 확률이 항상 1이에요. RBM은 이분 그래프라 h 전체, x 전체를 한꺼번에 뽑을 수 있어서 특히 빨라요. CD-k는 이 연쇄를 데이터에서 시작해 k번만 돌린 거예요.</p></section>
+<nav class="pager" aria-label="이전 다음 장"><a href="ch07-gen.html"><small>이전</small>7. 맞히는 AI에서 만드는 AI로</a><a class="nx" href="ch08-boltzmann.html"><small>다음</small>8. 홉필드 네트워크와 볼츠만 머신</a></nav>
+</article>
+<p class="foot">주제 선정은 같은 수업 수강생 최효령의 『한 권으로 완성하는 AI 리터러시: 기계학습편』 목차를 참고했고, 설명과 실험은 새로 썼어요.</p><p class="foot">수업 필기와 교수님 실습 코드를 바탕으로 정리한 학습 노트예요. 정리와 실험 페이지 제작에 Claude(Anthropic)를 활용했어요. 실험 속 데이터는 설명용 예시예요.</p>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>보충 A. 확률과 가설 · 기계학습입문 노트</title>
+<meta name="claude:search" content="기계학습입문 수업을 정리한 교재형 학습 노트. 선형회귀부터 VAE까지 12개 장을 기본 설명과 대학생 수준 심화로 읽고, 슬라이더와 버튼으로 직접 움직여 보는 실험이 장마다 들어 있다. 왼쪽 목차가 있는 문서 사이트 형태.">
+<meta name="description" content="기계학습입문 수업을 정리한 교재형 학습 노트. 선형회귀부터 VAE까지 12개 장을 기본 설명과 대학생 수준 심화로 읽고, 슬라이더와 버튼으로 직접 움직여 보는 실험이 장마다 들어 있다. 왼쪽 목차가 있는 문서 사이트 형태.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="index.html"><i aria-hidden="true"></i>기계학습입문 노트</a>
+ <div class="lvl" role="group" aria-label="설명 수준"><button data-lv="hs" aria-pressed="true">기본</button><button data-lv="college" aria-pressed="false">심화(대학생)</button></div>
+</header>
+<details class="menu"><summary>목차 열기</summary><nav class="side" aria-label="목차">
+<h4>들어가며</h4><a href="index.html"><span>·</span>한 장의 지도</a>
+<h4>기초 · 보충</h4><a class="supl" href="sup-a-probability.html" aria-current="page"><span>A</span>확률과 가설<em>보충</em></a><a class="supl" href="sup-b-correlation.html"><span>B</span>상관과 인과<em>보충</em></a>
+<h4>파트 I · 맞히는 AI</h4><a href="ch01-regression.html"><span>1</span>선형회귀</a><a href="ch02-gd.html"><span>2</span>경사하강법</a><a href="ch03-logistic.html"><span>3</span>로지스틱 회귀</a><a href="ch04-mlp.html"><span>4</span>다층 퍼셉트론(MLP)과 역전파</a><a href="ch05-cnn.html"><span>5</span>합성곱 신경망(CNN)</a><a href="ch06-rnn.html"><span>6</span>순환 신경망(RNN)</a>
+<h4>전환점</h4><a href="ch07-gen.html"><span>7</span>맞히는 AI에서 만드는 AI로</a><a class="supl" href="sup-c-montecarlo.html"><span>C</span>몬테카를로와 샘플링<em>보충</em></a>
+<h4>파트 II · 만드는 AI</h4><a href="ch08-boltzmann.html"><span>8</span>홉필드 네트워크와 볼츠만 머신</a><a href="ch09-rbm.html"><span>9</span>제한된 볼츠만 머신(RBM)</a><a href="ch10-pca.html"><span>10</span>주성분분석(PCA)</a><a href="ch11-gan.html"><span>11</span>GAN</a><a href="ch12-vae.html"><span>12</span>VAE</a><a class="supl" href="sup-d-diffusion.html"><span>D</span>확산 모델<em>보충</em></a>
+<p class="legend"><em>보충</em> 표시는 내 필기에 없어서 따로 더한 장이에요.</p>
+</nav></details>
+<div class="layout">
+<nav class="side" aria-label="목차">
+<h4>들어가며</h4><a href="index.html"><span>·</span>한 장의 지도</a>
+<h4>기초 · 보충</h4><a class="supl" href="sup-a-probability.html" aria-current="page"><span>A</span>확률과 가설<em>보충</em></a><a class="supl" href="sup-b-correlation.html"><span>B</span>상관과 인과<em>보충</em></a>
+<h4>파트 I · 맞히는 AI</h4><a href="ch01-regression.html"><span>1</span>선형회귀</a><a href="ch02-gd.html"><span>2</span>경사하강법</a><a href="ch03-logistic.html"><span>3</span>로지스틱 회귀</a><a href="ch04-mlp.html"><span>4</span>다층 퍼셉트론(MLP)과 역전파</a><a href="ch05-cnn.html"><span>5</span>합성곱 신경망(CNN)</a><a href="ch06-rnn.html"><span>6</span>순환 신경망(RNN)</a>
+<h4>전환점</h4><a href="ch07-gen.html"><span>7</span>맞히는 AI에서 만드는 AI로</a><a class="supl" href="sup-c-montecarlo.html"><span>C</span>몬테카를로와 샘플링<em>보충</em></a>
+<h4>파트 II · 만드는 AI</h4><a href="ch08-boltzmann.html"><span>8</span>홉필드 네트워크와 볼츠만 머신</a><a href="ch09-rbm.html"><span>9</span>제한된 볼츠만 머신(RBM)</a><a href="ch10-pca.html"><span>10</span>주성분분석(PCA)</a><a href="ch11-gan.html"><span>11</span>GAN</a><a href="ch12-vae.html"><span>12</span>VAE</a><a class="supl" href="sup-d-diffusion.html"><span>D</span>확산 모델<em>보충</em></a>
+<p class="legend"><em>보충</em> 표시는 내 필기에 없어서 따로 더한 장이에요.</p>
+</nav>
+<main class="doc sup">
+<article>
+<div class="supbar"><b>보충 A</b><span>내 수업 필기·실습 코드에는 없던 주제라 따로 더한 장이에요.</span></div>
+<p class="crumb">보충 A</p>
+<h1>확률과 가설</h1>
+<p class="lede">모델은 "세상이 이렇게 돌아갈 것"이라는 가설이고, 확률은 그 가설을 얼마나 믿을지 재는 말이다</p>
+<p class="meta">보충 장 · 다른 수강생 교재의 목차를 보고 빠진 주제를 채움</p>
+<p>기계학습이 데이터로 만든 모델은 결국 하나의 <b>가설</b>이에요. 그래서 "이 가설을 얼마나 믿어도 될까?"를 따지는 확률의 언어가 모든 장의 바탕이 돼요.</p>
+<p>예를 들어 동전을 세 번 던졌더니 세 번 다 앞면이 나왔다고 해 봐요. "이 동전은 조작됐다"고 말해도 될까요? 이걸 판단하는 방식이 크게 두 가지 있어요.</p>
+<h2>빈도주의: 이 결과가 얼마나 드문가</h2>
+<p>먼저 "동전은 공평하다"(귀무가설)고 가정해요. 그 가정이 맞다면 지금 같은 결과, 또는 그보다 더 극단적인 결과가 나올 확률을 계산해요. 이게 <b>p-value</b>예요. 앞앞앞과 뒤뒤뒤를 합치면 2/8 = 0.25예요.</p>
+<p>이 값을 실험 전에 정해 둔 기준(유의수준, 흔히 0.05)과 비교해서, 작으면 가설을 버려요. 기준은 사람이 정하는 값이라 <b>반드시 실험 전에</b> 정해야 해요. 결과를 보고 기준을 바꾸면 원하는 결론을 만들 수 있거든요.</p>
+<div class="eq">1종 오류: 맞는 가설을 버림 (확률 α) &nbsp;·&nbsp; 2종 오류: 틀린 가설을 못 버림 (확률 β)</div>
+<h2>베이즈: 믿음을 데이터로 업데이트하기</h2>
+<p>베이즈는 질문을 바꿔요. "데이터를 보고 난 뒤, 이 가설이 맞을 확률은?" 데이터를 보기 전의 믿음(<b>사전확률</b>)에 데이터가 그 가설에서 나올 가능성(<b>우도</b>)을 곱해서 새 믿음(<b>사후확률</b>)을 얻어요.</p>
+<div class="eq">P(가설 | 데이터) = P(데이터 | 가설) × P(가설) ÷ P(데이터)<small>오늘의 사후확률이 내일의 사전확률이 돼요. 동전을 한 번 더 던질 때마다 믿음을 조금씩 고쳐 가요.</small></div>
+<p class="like"><b>헷갈리기 쉬운 점.</b> P(데이터 | 가설)과 P(가설 | 데이터)는 달라요. "병이 있으면 검사가 99% 양성"이어도, 병이 아주 드물면 "양성이면 병이 있을 확률"은 훨씬 낮아요. 오른쪽 실험의 사전확률 슬라이더를 낮춰 보면 같은 현상이 보여요.</p>
+<p><b>기계학습과의 연결.</b> 선형회귀의 w, b, 볼츠만 머신의 θ를 찾는 일은 모두 "데이터가 나올 가능성(우도)이 가장 큰 가설 고르기"예요. 8장의 KL 최소화가 바로 이 최대우도와 같은 문제라는 게 7장 심화에 나와요.</p>
+<div class="lab"><h3>직접 해 보기: 동전을 던지며 믿음 고치기</h3>
+<div class="ctl"><label for="bpr">처음 믿음: 조작된 동전일 확률</label><input id="bpr" type="range" min="0.01" max="0.9" step="0.01" value="0.1"><output id="bpro"></output>
+<label for="bpq">조작된 동전이 앞면 나올 확률</label><input id="bpq" type="range" min="0.55" max="0.99" step="0.01" value="0.9"><output id="bpqo"></output></div>
+<div class="btns"><button id="bpH" class="go">앞면</button><button id="bpT">뒷면</button><button id="bpR">처음부터</button></div>
+<p id="bpSeq" style="font-weight:700;letter-spacing:.1em;min-height:1.6em;margin:10px 0 0"></p>
+<div id="bpBars" style="margin-top:6px"></div>
+<div class="stat"><div><span>빈도주의 p-value (공평한 동전 가정, 양쪽)</span><b class="big" id="bpP"></b></div><div><span>베이즈 사후확률: 조작된 동전</span><b class="big" id="bpPost"></b></div></div>
+<p class="mut" style="font-size:14px">같은 데이터라도 두 방식은 다른 질문에 답해요. p-value는 "공평하다면 이게 얼마나 드문가", 사후확률은 "지금 조작됐을 확률은 얼마인가"예요.</p></div>
+<p class="hint">위쪽의 <b>심화(대학생)</b>을 켜면 이 장의 유도 과정과 행렬식이 아래에 이어져요.</p>
+<section class="adv"><span class="tag">심화 · 대학생 수준</span><h2>한 걸음 더</h2><p>동전의 앞면 확률을 θ로 두고 n번 중 k번 앞면이 나왔다면, 우도와 최대우도 추정량은</p>
+<div class="eq">L(θ) = θ<sup>k</sup>(1 − θ)<sup>n−k</sup>, &nbsp; d log L / dθ = 0 ⇒ θ̂ = k / n<small>세 번 다 앞면이면 θ̂ = 1. 데이터가 적을 때 최대우도가 과감해지는 문제를 사전분포가 눌러 줘요.</small></div>
+<p>베타 사전분포 Beta(α, β)를 두면 사후분포는 Beta(α + k, β + n − k)이고, 사후 최빈값(MAP)은 (k + α − 1)/(n + α + β − 2)예요. 사전분포는 가짜 관측을 미리 더해 두는 것과 같고, 기계학습의 <b>정규화</b>(가중치를 0 쪽으로 당기는 항)가 이것과 같은 역할을 해요.</p>
+<p>최대우도는 경험분포 p̂와 모델의 교차엔트로피 최소화와 같아요.</p>
+<div class="eq">argmax<sub>θ</sub> Σ log P<sub>θ</sub>(x<sub>i</sub>) = argmin<sub>θ</sub> D<sub>KL</sub>(p̂ ‖ P<sub>θ</sub>)</div>
+<p>검정에서 보면, 연구에서 "참인 가설 : 거짓인 가설"의 비율을 R, 검정력을 1 − β, 유의수준을 α라 할 때 유의한 결과가 실제로 참일 확률은</p>
+<div class="eq">PPV = (1 − β)R / ((1 − β)R + α)<small>R이 작은 분야(참인 가설이 드문 분야)에서는 p < 0.05인 결과도 거짓일 가능성이 커요. 진단 검사의 양성 예측도와 같은 구조예요(Ioannidis, 2005).</small></div></section>
+<nav class="pager" aria-label="이전 다음 장"><a href="index.html"><small>이전</small>한 장의 지도</a><a class="nx" href="sup-b-correlation.html"><small>다음</small>보충 B. 상관과 인과</a></nav>
+</article>
+<p class="foot">주제 선정은 같은 수업 수강생 최효령의 『한 권으로 완성하는 AI 리터러시: 기계학습편』 목차를 참고했고, 설명과 실험은 새로 썼어요.</p><p class="foot">수업 필기와 교수님 실습 코드를 바탕으로 정리한 학습 노트예요. 정리와 실험 페이지 제작에 Claude(Anthropic)를 활용했어요. 실험 속 데이터는 설명용 예시예요.</p>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

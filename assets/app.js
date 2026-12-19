@@ -221,4 +221,100 @@ if($('vaeSvg')){
  const R=[['BCE (복원 오차)','원본과 복원본이 얼마나 다른가. 작을수록 메모가 정보를 잘 담은 것'],['KLD (정돈 항)','메모 z의 분포가 N(0, 1)과 얼마나 다른가. 작을수록 아무 z나 뽑아도 그림이 됨'],['loss = BCE + KLD','둘 다 줄이는 게 ELBO를 키우는 것과 같아요']];
  $('vaeRows').innerHTML=R.map(r=>`<div style="display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line)"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
 }
+
+/* ---------------- 보충 A: Bayes coin ---------------- */
+if($('bpBars')){
+ let seq=[];
+ const binom=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r};
+ const draw=()=>{
+  const p0=+$('bpr').value,q=+$('bpq').value;$('bpro').textContent=fmt(p0);$('bpqo').textContent=fmt(q);
+  const h=seq.filter(s=>s==='H').length,n=seq.length,t=n-h;
+  const lf=p0*q**h*(1-q)**t,lr=(1-p0)*0.5**n,post=lf/(lf+lr);
+  $('bpSeq').textContent=n?seq.map(s=>s==='H'?'앞':'뒤').join(' '):'아직 던지지 않았어요';
+  $('bpBars').innerHTML=[['조작된 동전',post,'var(--red)'],['공평한 동전',1-post,'var(--acc)']].map(([l,v,c])=>`<div style="display:grid;grid-template-columns:96px minmax(0,1fr) 52px;gap:8px;align-items:center;margin:4px 0;font-size:14px"><span>${l}</span><span style="background:var(--soft);border-radius:4px;overflow:hidden"><i style="display:block;height:14px;width:${v*100}%;background:${c}"></i></span><b style="text-align:right">${fmt(v)}</b></div>`).join('');
+  $('bpPost').textContent=fmt(post);
+  if(!n){$('bpP').textContent='—';return}
+  const d=Math.abs(h-n/2);let p=0;for(let k=0;k<=n;k++)if(Math.abs(k-n/2)>=d-1e-9)p+=binom(n,k)*0.5**n;
+  $('bpP').textContent=fmt(Math.min(1,p),3);
+ };
+ $('bpH').addEventListener('click',()=>{seq.push('H');draw()});
+ $('bpT').addEventListener('click',()=>{seq.push('T');draw()});
+ $('bpR').addEventListener('click',()=>{seq=[];draw()});
+ ['bpr','bpq'].forEach(i=>$(i).addEventListener('input',draw));
+ seq=['H','H','H'];draw();
+}
+
+/* ---------------- 보충 B: correlation ---------------- */
+if($('crSvg')){
+ let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+ const gauss=()=>Math.sqrt(-2*Math.log(rnd()+1e-12))*Math.cos(2*Math.PI*rnd());
+ const N=90,U=[...Array(N)].map(()=>rnd()*2-1),E=[...Array(N)].map(gauss),A=[...Array(N)].map(()=>rnd()*2*Math.PI);
+ let shape='line';
+ const pts=()=>{const s=+$('crS').value,z=+$('crN').value;return U.map((u,i)=>{
+  if(shape==='line')return[u,s*u+z*0.5*E[i]];
+  if(shape==='circle')return[Math.cos(A[i])+z*0.15*E[i],Math.sin(A[i])+z*0.15*E[(i+7)%N]];
+  if(shape==='curve')return[u,s*(2*u*u-0.66)+z*0.4*E[i]];
+  return[u,z*0.6*E[i]+0.6*E[(i+11)%N]];})};
+ const draw=()=>{
+  $('crNo').textContent=fmt($('crN').value);$('crSo').textContent=fmt($('crS').value);
+  const P=pts(),n=P.length,mx=P.reduce((a,p)=>a+p[0],0)/n,my=P.reduce((a,p)=>a+p[1],0)/n;
+  let sxy=0,sxx=0,syy=0;P.forEach(([x,y])=>{sxy+=(x-mx)*(y-my);sxx+=(x-mx)**2;syy+=(y-my)**2});
+  const r=sxy/Math.sqrt(sxx*syy),w=sxy/sxx;
+  const X=x=>200+x*120,Y=y=>130-y*70;
+  let h=`<line x1="20" y1="130" x2="380" y2="130" stroke="var(--line)"/><line x1="200" y1="8" x2="200" y2="252" stroke="var(--line)"/>`;
+  h+=`<line x1="${X(-1.4)}" y1="${Y(my+w*(-1.4-mx))}" x2="${X(1.4)}" y2="${Y(my+w*(1.4-mx))}" stroke="var(--red)" stroke-width="2.5"/>`;
+  P.forEach(([x,y])=>h+=`<circle cx="${X(x)}" cy="${Y(y)}" r="4" fill="var(--acc)" fill-opacity=".75"/>`);
+  $('crSvg').innerHTML=h;$('crR').textContent=fmt(r);$('crW').textContent=fmt(w);
+ };
+ document.querySelectorAll('[data-shape]').forEach(b=>b.addEventListener('click',()=>{shape=b.dataset.shape;document.querySelectorAll('[data-shape]').forEach(x=>x.classList.toggle('go',x===b));draw()}));
+ ['crN','crS'].forEach(i=>$(i).addEventListener('input',draw));draw();
+}
+
+/* ---------------- 보충 C: Monte Carlo pi ---------------- */
+if($('mcSvg')){
+ let pts=[],inside=0,hist=[];
+ const draw=()=>{
+  let h=`<rect x="10" y="10" width="280" height="280" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><path d="M10 290 L10 10 A280 280 0 0 1 290 290 Z" fill="var(--acc2)" stroke="var(--acc)" stroke-width="2"/>`;
+  h+=pts.slice(-3000).map(([x,y,i])=>`<circle cx="${10+x*280}" cy="${290-y*280}" r="2.2" fill="${i?'var(--acc)':'var(--red)'}"/>`).join('');
+  $('mcSvg').innerHTML=h;
+  const n=pts.length,est=n?4*inside/n:0;
+  $('mcN').textContent=n.toLocaleString();$('mcPi').textContent=n?fmt(est,4):'—';$('mcE').textContent=n?fmt(Math.abs(est-Math.PI),4):'—';
+  $('mcHist').innerHTML=hist.slice(-8).map(([n,e])=>`<div style="display:grid;grid-template-columns:70px minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:13.5px;margin:2px 0"><span class="mut">${n.toLocaleString()}개</span><span style="background:var(--soft);border-radius:4px;overflow:hidden"><i style="display:block;height:10px;width:${Math.min(100,Math.abs(e-Math.PI)*200)}%;background:var(--red)"></i></span><b style="text-align:right">${fmt(e,3)}</b></div>`).join('');
+ };
+ const add=k=>{for(let i=0;i<k;i++){const x=Math.random(),y=Math.random(),c=x*x+y*y<=1;if(c)inside++;pts.push([x,y,c])}hist.push([pts.length,4*inside/pts.length]);draw()};
+ $('mc10').addEventListener('click',()=>add(10));$('mc100').addEventListener('click',()=>add(100));$('mc1000').addEventListener('click',()=>add(1000));
+ $('mcR').addEventListener('click',()=>{pts=[];inside=0;hist=[];draw()});
+ add(100);
+}
+
+/* ---------------- 보충 D: diffusion ---------------- */
+if($('dfSvg')){
+ const T=50,ab=t=>Math.cos(((t/T)+0.008)/1.008*Math.PI/2)**2;
+ let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+ const gauss=()=>Math.sqrt(-2*Math.log(rnd()+1e-12))*Math.cos(2*Math.PI*rnd());
+ const D=[...Array(60)].map((_,i)=>{const t=i/60*2*Math.PI;return[16*Math.sin(t)**3/17*1.6,(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/17*1.6+0.2]});
+ const EPS=D.map(()=>[gauss(),gauss()]);
+ let cur=null,tm=null,mode='data';
+ const X=x=>160+x*48,Y=y=>160-y*48;
+ const plot=(P,col)=>{let h=`<rect width="320" height="320" fill="var(--soft)"/><circle cx="160" cy="160" r="96" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/>`;
+  h+=D.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="3" fill="none" stroke="var(--line)"/>`).join('');
+  h+=P.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="4" fill="${col}"/>`).join('');$('dfSvg').innerHTML=h};
+ const fwd=()=>{const t=+$('dfT').value,a=ab(t);$('dfTo').textContent=t;$('dfA').textContent=fmt(Math.sqrt(a));
+  mode=t===0?'데이터':t===T?'순수한 잡음':'잡음 섞는 중';$('dfMode').textContent=mode;
+  plot(D.map((d,i)=>[Math.sqrt(a)*d[0]+Math.sqrt(1-a)*EPS[i][0],Math.sqrt(a)*d[1]+Math.sqrt(1-a)*EPS[i][1]]),'var(--acc)')};
+ const x0hat=(x,a)=>{const s=Math.sqrt(a),v=1-a;const l=D.map(d=>-((x[0]-s*d[0])**2+(x[1]-s*d[1])**2)/(2*v));const m=Math.max(...l);const w=l.map(v=>Math.exp(v-m));const z=w.reduce((p,q)=>p+q);
+  return[D.reduce((p,d,i)=>p+w[i]*d[0],0)/z,D.reduce((p,d,i)=>p+w[i]*d[1],0)/z]};
+ $('dfT').addEventListener('input',()=>{if(tm){clearInterval(tm);tm=null}fwd()});
+ $('dfReset').addEventListener('click',()=>{if(tm){clearInterval(tm);tm=null}$('dfT').value=0;fwd()});
+ $('dfGen').addEventListener('click',()=>{if(tm)clearInterval(tm);
+  cur=D.map(()=>[Math.random()<2?gauss():0,gauss()]);let t=T;$('dfT').value=T;$('dfTo').textContent=T;
+  plot(cur,'var(--red)');$('dfMode').textContent='되돌리는 중';
+  tm=setInterval(()=>{const a=ab(t),an=ab(t-1);
+   cur=cur.map(x=>{const h=x0hat(x,a);const e=[(x[0]-Math.sqrt(a)*h[0])/Math.sqrt(1-a),(x[1]-Math.sqrt(a)*h[1])/Math.sqrt(1-a)];
+    return t-1===0?h:[Math.sqrt(an)*h[0]+Math.sqrt(1-an)*e[0],Math.sqrt(an)*h[1]+Math.sqrt(1-an)*e[1]]});
+   t--;$('dfT').value=t;$('dfTo').textContent=t;$('dfA').textContent=fmt(Math.sqrt(ab(t)));plot(cur,'var(--red)');
+   if(t<=0){clearInterval(tm);tm=null;$('dfMode').textContent='새로 만든 그림'}},80)});
+ fwd();
+}
+
 }

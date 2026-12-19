@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8. 홉필드 네트워크와 볼츠만 머신 · 기계학습입문 노트</title>
+<meta name="claude:search" content="기계학습입문 수업을 정리한 교재형 학습 노트. 선형회귀부터 VAE까지 12개 장을 기본 설명과 대학생 수준 심화로 읽고, 슬라이더와 버튼으로 직접 움직여 보는 실험이 장마다 들어 있다. 왼쪽 목차가 있는 문서 사이트 형태.">
+<meta name="description" content="기계학습입문 수업을 정리한 교재형 학습 노트. 선형회귀부터 VAE까지 12개 장을 기본 설명과 대학생 수준 심화로 읽고, 슬라이더와 버튼으로 직접 움직여 보는 실험이 장마다 들어 있다. 왼쪽 목차가 있는 문서 사이트 형태.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="index.html"><i aria-hidden="true"></i>기계학습입문 노트</a>
+ <div class="lvl" role="group" aria-label="설명 수준"><button data-lv="hs" aria-pressed="true">기본</button><button data-lv="college" aria-pressed="false">심화(대학생)</button></div>
+</header>
+<details class="menu"><summary>목차 열기</summary><nav class="side" aria-label="목차">
+<h4>들어가며</h4><a href="index.html"><span>·</span>한 장의 지도</a>
+<h4>파트 I · 맞히는 AI</h4><a href="ch01-regression.html"><span>1</span>선형회귀</a><a href="ch02-gd.html"><span>2</span>경사하강법</a><a href="ch03-logistic.html"><span>3</span>로지스틱 회귀</a><a href="ch04-mlp.html"><span>4</span>다층 퍼셉트론(MLP)과 역전파</a><a href="ch05-cnn.html"><span>5</span>합성곱 신경망(CNN)</a><a href="ch06-rnn.html"><span>6</span>순환 신경망(RNN)</a>
+<h4>전환점</h4><a href="ch07-gen.html"><span>7</span>맞히는 AI에서 만드는 AI로</a>
+<h4>파트 II · 만드는 AI</h4><a href="ch08-boltzmann.html" aria-current="page"><span>8</span>홉필드 네트워크와 볼츠만 머신</a><a href="ch09-rbm.html"><span>9</span>제한된 볼츠만 머신(RBM)</a><a href="ch10-pca.html"><span>10</span>주성분분석(PCA)</a><a href="ch11-gan.html"><span>11</span>GAN</a><a href="ch12-vae.html"><span>12</span>VAE</a>
+</nav></details>
+<div class="layout">
+<nav class="side" aria-label="목차">
+<h4>들어가며</h4><a href="index.html"><span>·</span>한 장의 지도</a>
+<h4>파트 I · 맞히는 AI</h4><a href="ch01-regression.html"><span>1</span>선형회귀</a><a href="ch02-gd.html"><span>2</span>경사하강법</a><a href="ch03-logistic.html"><span>3</span>로지스틱 회귀</a><a href="ch04-mlp.html"><span>4</span>다층 퍼셉트론(MLP)과 역전파</a><a href="ch05-cnn.html"><span>5</span>합성곱 신경망(CNN)</a><a href="ch06-rnn.html"><span>6</span>순환 신경망(RNN)</a>
+<h4>전환점</h4><a href="ch07-gen.html"><span>7</span>맞히는 AI에서 만드는 AI로</a>
+<h4>파트 II · 만드는 AI</h4><a href="ch08-boltzmann.html" aria-current="page"><span>8</span>홉필드 네트워크와 볼츠만 머신</a><a href="ch09-rbm.html"><span>9</span>제한된 볼츠만 머신(RBM)</a><a href="ch10-pca.html"><span>10</span>주성분분석(PCA)</a><a href="ch11-gan.html"><span>11</span>GAN</a><a href="ch12-vae.html"><span>12</span>VAE</a>
+</nav>
+<main class="doc">
+<article>
+<p class="crumb">파트 II · 만드는 AI · 8장</p>
+<h1>홉필드 네트워크와 볼츠만 머신</h1>
+<p class="lede">에너지가 낮은 패턴일수록 자주 나온다. 데이터와 모델의 평균이 같아지도록 고친다</p>
+<p class="meta">11월 초 · 실습 06 #1·#2</p>
+<p>세 뉴런이 각각 +1/−1을 갖는 패턴은 2³ = 8가지예요. 데이터에서 각 패턴이 나온 비율이 p̂(x)예요. 모델은 패턴마다 <b>에너지 E</b>를 매기고, 에너지가 낮을수록 확률을 높게 줘요.</p>
+<div class="eq">P<sub>θ</sub>(x) = e<sup>−E(x)</sup> / Z, &nbsp; E(x) = −(b₁x₁ + b₂x₂ + b₃x₃ + w₁₂x₁x₂ + w₂₃x₂x₃ + w₃₁x₃x₁)<small>Z(분배함수)는 확률 합을 1로 맞추려고 나누는 값. b는 "혼자 +1을 좋아하는 정도", w는 "둘이 같이 움직이는 정도"</small></div>
+<p><b>홉필드(1982)</b>는 데이터 평균을 그대로 넣어요. b₁ = x₁의 평균, w₁₂ = x₁x₂의 평균. 한 번 계산하면 끝이에요.</p>
+<p><b>볼츠만 머신</b>은 두 분포의 차이를 <b>KL divergence</b>로 재고, 그걸 경사하강법으로 줄여요. 미분을 끝까지 하면 아주 단순한 결론이 나와요.</p>
+<div class="eq">D<sub>KL</sub> = Σ p̂(x) log( p̂(x) / P<sub>θ</sub>(x) ) ≥ 0<small>같으면 log 1 = 0. 다를수록 커져요.</small></div>
+<div class="eq">−∂D<sub>KL</sub>/∂b₁ = ⟨x₁⟩<sub>data</sub> − ⟨x₁⟩<sub>model</sub><small>"데이터에서 x₁ 평균 − 모델이 예측한 x₁ 평균". 이 차이만큼 b₁을 고치고, 둘이 같아지면 멈춰요.</small></div>
+<p class="like">긴 유도가 <b>"정답 평균 − 내 예측 평균"</b>으로 끝나는 게 이 장의 핵심이에요. 시험 채점 후 틀린 만큼 고치는 것과 같아요.</p>
+<div class="lab"><h3>직접 해 보기: 에너지로 데이터 흉내 내기</h3>
+<p class="mut" style="font-size:14px;margin-top:0">실습 06과 같은 데이터: 8가지 패턴이 나온 횟수 [2, 0, 7, 1, 0, 3, 1, 4]</p>
+<div id="bmBars"></div>
+<div class="stat"><div><span>KL (0이면 완벽)</span><b class="big" id="bmKL"></b></div><div><span>학습 횟수</span><b class="big" id="bmN"></b></div></div>
+<div class="btns"><button id="bmZero">전부 0으로</button><button id="bmHop">홉필드: 평균 넣기</button><button id="bmStep">볼츠만 한 걸음</button><button id="bmAuto" class="go">볼츠만 100걸음</button></div>
+<p class="mut" style="font-size:14px">회색은 데이터, 빨강은 모델이에요. 홉필드 버튼으로 출발점을 잡고, 볼츠만 버튼을 누르면 "데이터 평균 − 모델 평균"만큼 고치면서 KL이 줄어요. 3개 뉴런을 한꺼번에 묶는 항이 없어서 0까지는 못 가요.</p></div>
+<p class="hint">위쪽의 <b>심화(대학생)</b>을 켜면 이 장의 유도 과정과 행렬식이 아래에 이어져요.</p>
+<section class="adv"><span class="tag">심화 · 대학생 수준</span><h2>한 걸음 더</h2><p>특징 벡터 φ(x) = (x₁, x₂, x₃, x₁x₂, x₂x₃, x₃x₁)로 쓰면 E = −θᵀφ(x)이고, 모델은 <b>지수족</b> 분포예요.</p>
+<div class="eq">P<sub>θ</sub>(x) = exp(θᵀφ(x)) / Z(θ), &nbsp; ∂ log Z / ∂θ = E<sub>P<sub>θ</sub></sub>[φ(x)]</div>
+<div class="eq">−∇<sub>θ</sub> D<sub>KL</sub> = E<sub>p̂</sub>[φ] − E<sub>P<sub>θ</sub></sub>[φ] = ⟨φ⟩<sub>data</sub> − ⟨φ⟩<sub>model</sub><small>log Z는 θ에 대해 볼록이라 KL도 볼록 → 국소 최소 없이 전역 최적 하나. 최적점에서는 데이터와 모델의 1·2차 모멘트가 일치해요(모멘트 매칭).</small></div>
+<p>홉필드처럼 b = ⟨x⟩<sub>data</sub>, w = ⟨x<sub>i</sub>x<sub>j</sub>⟩<sub>data</sub>를 바로 넣는 건 헤브 규칙에 해당하는 근사라서 최적점이 아니에요. 옆 실험에서 홉필드 → 볼츠만으로 KL이 더 줄어드는 이유예요.</p>
+<p>KL이 0까지 안 가는 건 모델 표현력의 한계예요. 3차 항 h₁₂₃x₁x₂x₃까지 넣으면 8개 확률을 정확히 표현할 수 있어요(필기의 spin glass 식 마지막 항). 다만 p̂ = 0인 패턴이 있으면 θ가 무한대로 가야 해서 정확히 0이 되지는 않아요.</p>
+<p class="mut">결정론적 홉필드 네트워크는 x<sub>i</sub> ← sign(Σ w<sub>ij</sub>x<sub>j</sub>) 갱신마다 에너지가 줄어 저장된 패턴(극소점)으로 수렴하는 연상 기억이에요. 저장 용량은 뉴런 N개에 약 0.14N 패턴이에요.</p></section>
+<nav class="pager" aria-label="이전 다음 장"><a href="ch07-gen.html"><small>이전</small>7. 맞히는 AI에서 만드는 AI로</a><a class="nx" href="ch09-rbm.html"><small>다음</small>9. 제한된 볼츠만 머신(RBM)</a></nav>
+</article>
+<p class="foot">수업 필기와 교수님 실습 코드를 바탕으로 정리한 학습 노트예요. 정리와 실험 페이지 제작에 Claude(Anthropic)를 활용했어요. 실험 속 데이터는 설명용 예시예요.</p>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

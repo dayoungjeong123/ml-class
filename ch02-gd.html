@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. 경사하강법 · 기계학습입문 노트</title>
+<meta name="claude:search" content="기계학습입문 수업을 정리한 교재형 학습 노트. 선형회귀부터 VAE까지 12개 장을 기본 설명과 대학생 수준 심화로 읽고, 슬라이더와 버튼으로 직접 움직여 보는 실험이 장마다 들어 있다. 왼쪽 목차가 있는 문서 사이트 형태.">
+<meta name="description" content="기계학습입문 수업을 정리한 교재형 학습 노트. 선형회귀부터 VAE까지 12개 장을 기본 설명과 대학생 수준 심화로 읽고, 슬라이더와 버튼으로 직접 움직여 보는 실험이 장마다 들어 있다. 왼쪽 목차가 있는 문서 사이트 형태.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="index.html"><i aria-hidden="true"></i>기계학습입문 노트</a>
+ <div class="lvl" role="group" aria-label="설명 수준"><button data-lv="hs" aria-pressed="true">기본</button><button data-lv="college" aria-pressed="false">심화(대학생)</button></div>
+</header>
+<details class="menu"><summary>목차 열기</summary><nav class="side" aria-label="목차">
+<h4>들어가며</h4><a href="index.html"><span>·</span>한 장의 지도</a>
+<h4>파트 I · 맞히는 AI</h4><a href="ch01-regression.html"><span>1</span>선형회귀</a><a href="ch02-gd.html" aria-current="page"><span>2</span>경사하강법</a><a href="ch03-logistic.html"><span>3</span>로지스틱 회귀</a><a href="ch04-mlp.html"><span>4</span>다층 퍼셉트론(MLP)과 역전파</a><a href="ch05-cnn.html"><span>5</span>합성곱 신경망(CNN)</a><a href="ch06-rnn.html"><span>6</span>순환 신경망(RNN)</a>
+<h4>전환점</h4><a href="ch07-gen.html"><span>7</span>맞히는 AI에서 만드는 AI로</a>
+<h4>파트 II · 만드는 AI</h4><a href="ch08-boltzmann.html"><span>8</span>홉필드 네트워크와 볼츠만 머신</a><a href="ch09-rbm.html"><span>9</span>제한된 볼츠만 머신(RBM)</a><a href="ch10-pca.html"><span>10</span>주성분분석(PCA)</a><a href="ch11-gan.html"><span>11</span>GAN</a><a href="ch12-vae.html"><span>12</span>VAE</a>
+</nav></details>
+<div class="layout">
+<nav class="side" aria-label="목차">
+<h4>들어가며</h4><a href="index.html"><span>·</span>한 장의 지도</a>
+<h4>파트 I · 맞히는 AI</h4><a href="ch01-regression.html"><span>1</span>선형회귀</a><a href="ch02-gd.html" aria-current="page"><span>2</span>경사하강법</a><a href="ch03-logistic.html"><span>3</span>로지스틱 회귀</a><a href="ch04-mlp.html"><span>4</span>다층 퍼셉트론(MLP)과 역전파</a><a href="ch05-cnn.html"><span>5</span>합성곱 신경망(CNN)</a><a href="ch06-rnn.html"><span>6</span>순환 신경망(RNN)</a>
+<h4>전환점</h4><a href="ch07-gen.html"><span>7</span>맞히는 AI에서 만드는 AI로</a>
+<h4>파트 II · 만드는 AI</h4><a href="ch08-boltzmann.html"><span>8</span>홉필드 네트워크와 볼츠만 머신</a><a href="ch09-rbm.html"><span>9</span>제한된 볼츠만 머신(RBM)</a><a href="ch10-pca.html"><span>10</span>주성분분석(PCA)</a><a href="ch11-gan.html"><span>11</span>GAN</a><a href="ch12-vae.html"><span>12</span>VAE</a>
+</nav>
+<main class="doc">
+<article>
+<p class="crumb">파트 I · 맞히는 AI · 2장</p>
+<h1>경사하강법</h1>
+<p class="lede">공식 없이도, 기울기를 보며 조금씩 내려가면 바닥(최소)에 닿는다</p>
+<p class="meta">10월 초 · 실습 01 4장</p>
+<p>선형회귀는 운 좋게 공식이 있었지만, 대부분의 AI는 공식이 없어요. 그래서 쓰는 방법이 경사하강법이에요. 눈 감고 산을 내려갈 때 발밑 기울기만 느끼고 아래쪽으로 한 발씩 가는 것과 같아요.</p>
+<div class="eq">w ← w − α · ∂L/∂w<small>∂L/∂w: w를 살짝 늘리면 손실이 얼마나 변하나(기울기). α: 보폭(학습률, lr)</small></div>
+<p>기울기가 +면 w를 줄이고, −면 늘려요. 바닥에 가까워지면 기울기가 0에 가까워져서 저절로 멈춰요. 보폭 α가 너무 크면 바닥을 지나쳐서 왔다 갔다 해요.</p>
+<p class="like"><b>앞으로 계속 나와요.</b> MLP의 역전파, RNN의 BPTT, 볼츠만 머신, GAN, VAE 전부 "목적함수를 정하고 → 경사하강법으로 줄인다"예요. 코드의 <code>loss.backward()</code>는 기울기 계산, <code>optimizer.step()</code>은 한 걸음 이동이에요.</p>
+<div class="lab"><h3>직접 해 보기: 보폭에 따라 달라지는 길</h3><svg id="gdSvg" viewBox="0 0 400 240" role="img" aria-label="손실 곡선 위를 내려가는 공"></svg>
+<div class="ctl"><label for="glr">보폭 α</label><input id="glr" type="range" min="0.02" max="1.05" step="0.01" value="0.15"><output id="glro"></output></div>
+<div class="btns"><button id="gstep" class="go">한 걸음</button><button id="greset">처음부터</button></div>
+<div class="stat"><div><span>현재 w</span><b class="big" id="gw"></b></div><div><span>기울기 ∂L/∂w</span><b class="big" id="gg"></b></div><div><span>걸음 수</span><b class="big" id="gn"></b></div></div>
+<p class="mut" style="font-size:14px">L(w) = (w − 3)². 보폭을 1 가까이 올리면 바닥을 넘어 왔다 갔다 하고, 1을 넘으면 오히려 멀어져요.</p></div>
+<p class="hint">위쪽의 <b>심화(대학생)</b>을 켜면 이 장의 유도 과정과 행렬식이 아래에 이어져요.</p>
+<section class="adv"><span class="tag">심화 · 대학생 수준</span><h2>한 걸음 더</h2><p>왜 기울기 반대 방향인지는 1차 테일러 전개로 보여요.</p>
+<div class="eq">L(w − α∇L) ≈ L(w) − α‖∇L‖² ≤ L(w)<small>α가 충분히 작으면 한 걸음마다 손실이 줄어들어요.</small></div>
+<p>옆 실험의 L(w) = (w − 3)²에서는 ∇L = 2(w − 3)이므로</p>
+<div class="eq">w<sub>k+1</sub> − 3 = (1 − 2α)(w<sub>k</sub> − 3) ⇒ 수렴 조건 |1 − 2α| < 1, 즉 0 < α < 1<small>α = 0.5면 한 번에 바닥, 0.5 < α < 1이면 진동하며 수렴, α > 1이면 발산. 일반적인 이차 손실에서는 α < 2/λ<sub>max</sub>(헤시안 최대 고유값)가 조건이에요.</small></div>
+<p>실습에서 데이터 전체가 아니라 일부(batch_size)만 뽑아 기울기를 구한 건 <b>확률적(미니배치) 경사하강법</b>이에요. 기울기의 불편추정량이라 평균적으로는 같은 방향으로 가고, 계산은 훨씬 싸요. Adam(GAN·VAE 실습)은 여기에 기울기의 이동평균과 크기 보정을 더한 변형이에요.</p></section>
+<nav class="pager" aria-label="이전 다음 장"><a href="ch01-regression.html"><small>이전</small>1. 선형회귀</a><a class="nx" href="ch03-logistic.html"><small>다음</small>3. 로지스틱 회귀</a></nav>
+</article>
+<p class="foot">수업 필기와 교수님 실습 코드를 바탕으로 정리한 학습 노트예요. 정리와 실험 페이지 제작에 Claude(Anthropic)를 활용했어요. 실험 속 데이터는 설명용 예시예요.</p>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

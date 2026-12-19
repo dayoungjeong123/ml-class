@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11. GAN · 기계학습입문 노트</title>
+<meta name="claude:search" content="기계학습입문 수업을 정리한 교재형 학습 노트. 선형회귀부터 VAE까지 12개 장을 기본 설명과 대학생 수준 심화로 읽고, 슬라이더와 버튼으로 직접 움직여 보는 실험이 장마다 들어 있다. 왼쪽 목차가 있는 문서 사이트 형태.">
+<meta name="description" content="기계학습입문 수업을 정리한 교재형 학습 노트. 선형회귀부터 VAE까지 12개 장을 기본 설명과 대학생 수준 심화로 읽고, 슬라이더와 버튼으로 직접 움직여 보는 실험이 장마다 들어 있다. 왼쪽 목차가 있는 문서 사이트 형태.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="index.html"><i aria-hidden="true"></i>기계학습입문 노트</a>
+ <div class="lvl" role="group" aria-label="설명 수준"><button data-lv="hs" aria-pressed="true">기본</button><button data-lv="college" aria-pressed="false">심화(대학생)</button></div>
+</header>
+<details class="menu"><summary>목차 열기</summary><nav class="side" aria-label="목차">
+<h4>들어가며</h4><a href="index.html"><span>·</span>한 장의 지도</a>
+<h4>파트 I · 맞히는 AI</h4><a href="ch01-regression.html"><span>1</span>선형회귀</a><a href="ch02-gd.html"><span>2</span>경사하강법</a><a href="ch03-logistic.html"><span>3</span>로지스틱 회귀</a><a href="ch04-mlp.html"><span>4</span>다층 퍼셉트론(MLP)과 역전파</a><a href="ch05-cnn.html"><span>5</span>합성곱 신경망(CNN)</a><a href="ch06-rnn.html"><span>6</span>순환 신경망(RNN)</a>
+<h4>전환점</h4><a href="ch07-gen.html"><span>7</span>맞히는 AI에서 만드는 AI로</a>
+<h4>파트 II · 만드는 AI</h4><a href="ch08-boltzmann.html"><span>8</span>홉필드 네트워크와 볼츠만 머신</a><a href="ch09-rbm.html"><span>9</span>제한된 볼츠만 머신(RBM)</a><a href="ch10-pca.html"><span>10</span>주성분분석(PCA)</a><a href="ch11-gan.html" aria-current="page"><span>11</span>GAN</a><a href="ch12-vae.html"><span>12</span>VAE</a>
+</nav></details>
+<div class="layout">
+<nav class="side" aria-label="목차">
+<h4>들어가며</h4><a href="index.html"><span>·</span>한 장의 지도</a>
+<h4>파트 I · 맞히는 AI</h4><a href="ch01-regression.html"><span>1</span>선형회귀</a><a href="ch02-gd.html"><span>2</span>경사하강법</a><a href="ch03-logistic.html"><span>3</span>로지스틱 회귀</a><a href="ch04-mlp.html"><span>4</span>다층 퍼셉트론(MLP)과 역전파</a><a href="ch05-cnn.html"><span>5</span>합성곱 신경망(CNN)</a><a href="ch06-rnn.html"><span>6</span>순환 신경망(RNN)</a>
+<h4>전환점</h4><a href="ch07-gen.html"><span>7</span>맞히는 AI에서 만드는 AI로</a>
+<h4>파트 II · 만드는 AI</h4><a href="ch08-boltzmann.html"><span>8</span>홉필드 네트워크와 볼츠만 머신</a><a href="ch09-rbm.html"><span>9</span>제한된 볼츠만 머신(RBM)</a><a href="ch10-pca.html"><span>10</span>주성분분석(PCA)</a><a href="ch11-gan.html" aria-current="page"><span>11</span>GAN</a><a href="ch12-vae.html"><span>12</span>VAE</a>
+</nav>
+<main class="doc">
+<article>
+<p class="crumb">파트 II · 만드는 AI · 11장</p>
+<h1>GAN</h1>
+<p class="lede">그리는 MLP(G)와 채점하는 MLP(D)를 서로 경쟁시킨다</p>
+<p class="meta">11/23 이후 · 실습 07</p>
+<p>Ian Goodfellow, Yoshua Bengio 등(2014). 필기 그대로 <b>"MLP를 이용해서 생성형도 가능하다"</b>예요. 생성 모형의 어려움은 "진짜 같음"을 숫자로 정하기 어렵다는 거예요. 정답 그림이 없거든요.</p>
+<p>GAN의 아이디어는 <b>채점자까지 학습시키자</b>예요.</p>
+<div class="eq">위조범 G: 랜덤 숫자 z → 가짜 그림 x<sub>fake</sub> = G(z)<small>100개 → 256 → 512 → 784칸(28×28)으로 넓어지는 MLP</small></div>
+<div class="eq">감정사 D: 그림 → 진짜일 확률 D(x)<small>784 → 512 → 256 → 1로 좁아지는 MLP. 진짜면 1, 가짜면 0을 내고 싶어요.</small></div>
+<div class="eq">L<sub>D</sub> = −log D(x<sub>real</sub>) − log(1 − D(x<sub>fake</sub>)), &nbsp; L<sub>G</sub> = −log D(x<sub>fake</sub>)<small>D는 진짜·가짜를 잘 구별할수록, G는 D를 잘 속일수록 손실이 작아져요.</small></div>
+<div class="note"><b>필기 확인.</b> 노트의 L<sub>G</sub> = log D(x<sub>fake</sub>)는 앞에 <b>−</b>가 빠졌고, L<sub>D</sub>의 −log D(1 − x<sub>fake</sub>)는 <b>−log(1 − D(x<sub>fake</sub>))</b>가 맞아요. 실습 코드 <code>-torch.log(1.-p_fake)</code>와 같아요.</div>
+<p>둘이 번갈아 학습하면서 감정사가 깐깐해질수록 위조범 실력도 늘어, 결국 진짜 같은 손글씨를 그려요.</p>
+<div class="lab"><h3>GAN의 한 라운드</h3><svg id="ganSvg" viewBox="0 0 400 250" role="img" aria-label="생성기 G와 판별기 D의 경쟁 구조"></svg>
+<div class="scroll"><table style="margin-top:10px"><thead><tr><th>차례</th><th>고치는 것</th><th>바라는 것</th></tr></thead><tbody>
+<tr><td>① 감정사 학습</td><td>D만</td><td>진짜엔 1, 가짜엔 0</td></tr>
+<tr><td>② 위조범 학습</td><td>G만</td><td>D가 가짜를 보고 1이라고 하게</td></tr></tbody></table></div>
+<p class="mut" style="font-size:14px">② 단계에서 p_fake = D(G(z))는 두 MLP가 이어진 하나의 긴 망이에요. 오차가 D를 거쳐 G까지 흘러가지만, optim_G.step()은 G의 가중치만 고쳐요.</p></div>
+<p class="hint">위쪽의 <b>심화(대학생)</b>을 켜면 이 장의 유도 과정과 행렬식이 아래에 이어져요.</p>
+<section class="adv"><span class="tag">심화 · 대학생 수준</span><h2>한 걸음 더</h2><p>원래 논문의 목적함수는 두 선수의 최소최대 게임이에요.</p>
+<div class="eq">min<sub>G</sub> max<sub>D</sub> V(D, G) = E<sub>x~p<sub>data</sub></sub>[log D(x)] + E<sub>z~p(z)</sub>[log(1 − D(G(z)))]</div>
+<p>G를 고정하면 최적 판별기는 닫힌 형태로 나와요.</p>
+<div class="eq">D*(x) = p<sub>data</sub>(x) / (p<sub>data</sub>(x) + p<sub>g</sub>(x)), &nbsp; V(D*, G) = −log 4 + 2·JSD(p<sub>data</sub> ‖ p<sub>g</sub>)<small>그래서 G를 학습하는 건 데이터 분포와 생성 분포 사이의 젠슨-섀넌 발산을 줄이는 것. p<sub>g</sub> = p<sub>data</sub>일 때 D* = ½로 균형.</small></div>
+<p>실습 코드의 loss_G = −log D(G(z))는 log(1 − D(G(z)))를 최소화하는 대신 쓰는 <b>비포화(non-saturating)</b> 버전이에요. 학습 초기에 D가 가짜를 쉽게 가려내면 원래 식은 기울기가 거의 0이 되는데, 이 버전은 그때 기울기가 커서 G가 빨리 배워요.</p>
+<p class="mut">알려진 문제: 생성기가 몇 가지 모양만 반복하는 모드 붕괴, 두 손실이 진동하는 불안정한 학습. 실습 G의 출력은 Tanh(−1~1)인데 MNIST는 0~1이라 범위가 다르다는 점도 눈여겨볼 만해요.</p></section>
+<nav class="pager" aria-label="이전 다음 장"><a href="ch10-pca.html"><small>이전</small>10. 주성분분석(PCA)</a><a class="nx" href="ch12-vae.html"><small>다음</small>12. VAE</a></nav>
+</article>
+<p class="foot">수업 필기와 교수님 실습 코드를 바탕으로 정리한 학습 노트예요. 정리와 실험 페이지 제작에 Claude(Anthropic)를 활용했어요. 실험 속 데이터는 설명용 예시예요.</p>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

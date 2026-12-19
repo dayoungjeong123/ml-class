@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. 다층 퍼셉트론(MLP)과 역전파 · 기계학습입문 노트</title>
+<meta name="claude:search" content="기계학습입문 수업을 정리한 교재형 학습 노트. 선형회귀부터 VAE까지 12개 장을 기본 설명과 대학생 수준 심화로 읽고, 슬라이더와 버튼으로 직접 움직여 보는 실험이 장마다 들어 있다. 왼쪽 목차가 있는 문서 사이트 형태.">
+<meta name="description" content="기계학습입문 수업을 정리한 교재형 학습 노트. 선형회귀부터 VAE까지 12개 장을 기본 설명과 대학생 수준 심화로 읽고, 슬라이더와 버튼으로 직접 움직여 보는 실험이 장마다 들어 있다. 왼쪽 목차가 있는 문서 사이트 형태.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="index.html"><i aria-hidden="true"></i>기계학습입문 노트</a>
+ <div class="lvl" role="group" aria-label="설명 수준"><button data-lv="hs" aria-pressed="true">기본</button><button data-lv="college" aria-pressed="false">심화(대학생)</button></div>
+</header>
+<details class="menu"><summary>목차 열기</summary><nav class="side" aria-label="목차">
+<h4>들어가며</h4><a href="index.html"><span>·</span>한 장의 지도</a>
+<h4>파트 I · 맞히는 AI</h4><a href="ch01-regression.html"><span>1</span>선형회귀</a><a href="ch02-gd.html"><span>2</span>경사하강법</a><a href="ch03-logistic.html"><span>3</span>로지스틱 회귀</a><a href="ch04-mlp.html" aria-current="page"><span>4</span>다층 퍼셉트론(MLP)과 역전파</a><a href="ch05-cnn.html"><span>5</span>합성곱 신경망(CNN)</a><a href="ch06-rnn.html"><span>6</span>순환 신경망(RNN)</a>
+<h4>전환점</h4><a href="ch07-gen.html"><span>7</span>맞히는 AI에서 만드는 AI로</a>
+<h4>파트 II · 만드는 AI</h4><a href="ch08-boltzmann.html"><span>8</span>홉필드 네트워크와 볼츠만 머신</a><a href="ch09-rbm.html"><span>9</span>제한된 볼츠만 머신(RBM)</a><a href="ch10-pca.html"><span>10</span>주성분분석(PCA)</a><a href="ch11-gan.html"><span>11</span>GAN</a><a href="ch12-vae.html"><span>12</span>VAE</a>
+</nav></details>
+<div class="layout">
+<nav class="side" aria-label="목차">
+<h4>들어가며</h4><a href="index.html"><span>·</span>한 장의 지도</a>
+<h4>파트 I · 맞히는 AI</h4><a href="ch01-regression.html"><span>1</span>선형회귀</a><a href="ch02-gd.html"><span>2</span>경사하강법</a><a href="ch03-logistic.html"><span>3</span>로지스틱 회귀</a><a href="ch04-mlp.html" aria-current="page"><span>4</span>다층 퍼셉트론(MLP)과 역전파</a><a href="ch05-cnn.html"><span>5</span>합성곱 신경망(CNN)</a><a href="ch06-rnn.html"><span>6</span>순환 신경망(RNN)</a>
+<h4>전환점</h4><a href="ch07-gen.html"><span>7</span>맞히는 AI에서 만드는 AI로</a>
+<h4>파트 II · 만드는 AI</h4><a href="ch08-boltzmann.html"><span>8</span>홉필드 네트워크와 볼츠만 머신</a><a href="ch09-rbm.html"><span>9</span>제한된 볼츠만 머신(RBM)</a><a href="ch10-pca.html"><span>10</span>주성분분석(PCA)</a><a href="ch11-gan.html"><span>11</span>GAN</a><a href="ch12-vae.html"><span>12</span>VAE</a>
+</nav>
+<main class="doc">
+<article>
+<p class="crumb">파트 I · 맞히는 AI · 4장</p>
+<h1>다층 퍼셉트론(MLP)과 역전파</h1>
+<p class="lede">은닉층이 있는 로지스틱 회귀. 뉴런을 층으로 쌓으면 직선 하나로 못 푸는 문제도 푼다</p>
+<p class="meta">10/19 · 실습 03</p>
+<p>필기에 적은 그대로예요. <b>MLP = 은닉층이 있는 로지스틱 회귀</b>. 입력 x가 은닉 뉴런 z₁, z₂를 거쳐 출력 y가 돼요.</p>
+<div class="eq">z<sub>j</sub> = σ(x₁w₁ⱼ + x₂w₂ⱼ − b<sub>j</sub>), &nbsp; y = σ(z₁v₁ + z₂v₂ − c)</div>
+<p>대표 예가 <b>XOR</b>(두 입력이 다를 때만 1)이에요. 점 네 개를 직선 하나로는 나눌 수 없지만, 은닉 뉴런 하나가 "OR", 다른 하나가 "AND"를 맡고 출력이 "OR인데 AND는 아님"을 계산하면 풀려요. 오른쪽 표가 교수님이 손으로 정한 가중치로 계산한 결과예요.</p>
+<p><b>역전파</b>는 경사하강법을 층이 여러 개일 때 하는 방법이에요. 출력에서 생긴 오차 δ를 뒤로 보내면서 각 가중치 몫을 계산해요(연쇄법칙).</p>
+<div class="eq">δ = (y − ŷ)·σ'(s), &nbsp; δ<sub>j</sub> = δ·v<sub>j</sub>·σ'(s<sub>j</sub>)<small>∂E/∂v<sub>j</sub> = δ·z<sub>j</sub>, ∂E/∂w<sub>ij</sub> = δ<sub>j</sub>·x<sub>i</sub>. 데이터 L개를 한꺼번에 계산하려고 행렬 Xᵀδ를 쓴 게 필기의 "Tensor, 트랜스포즈" 부분이에요.</small></div>
+<div class="lab"><h3>XOR을 푸는 MLP (교수님 손 가중치 × 10)</h3><div class="scroll"><table><thead><tr><th>x₁</th><th>x₂</th><th>z₁ (OR 담당)</th><th>z₂ (AND 담당)</th><th>y = z₁ 그리고 z₂ 아님</th><th>정답</th></tr></thead><tbody id="xorT"></tbody></table></div>
+<svg id="xorSvg" viewBox="0 0 400 200" role="img" aria-label="입력 2개, 은닉 2개, 출력 1개 신경망 그림" style="margin-top:12px"></svg>
+<p class="mut" style="font-size:14px">W = [[1,1],[1,1]], b = [0.5, 1.5], V = [1, −1], c = 0.5에 10을 곱해서 시그모이드를 계단처럼 또렷하게 만든 값이에요. 실습 03의 셋째 셀과 같아요.</p></div>
+<p class="hint">위쪽의 <b>심화(대학생)</b>을 켜면 이 장의 유도 과정과 행렬식이 아래에 이어져요.</p>
+<section class="adv"><span class="tag">심화 · 대학생 수준</span><h2>한 걸음 더</h2><p>배치(L개 데이터)를 행렬로 쓰면 순전파와 역전파가 행렬곱 네 줄이 돼요. X는 L×d, Z는 L×h, Y는 L×k.</p>
+<div class="eq">Z = σ(XW − b), &nbsp; Y = σ(ZV − c), &nbsp; E = ½‖Y − Ŷ‖²</div>
+<div class="eq">Δ<sub>y</sub> = (Y − Ŷ) ⊙ Y ⊙ (1 − Y), &nbsp; Δ<sub>z</sub> = (Δ<sub>y</sub>Vᵀ) ⊙ Z ⊙ (1 − Z)</div>
+<div class="eq">∂E/∂V = ZᵀΔ<sub>y</sub>, &nbsp; ∂E/∂W = XᵀΔ<sub>z</sub>, &nbsp; ∂E/∂c = −Σ<sub>t</sub>Δ<sub>y</sub>, &nbsp; ∂E/∂b = −Σ<sub>t</sub>Δ<sub>z</sub><small>⊙는 원소별 곱. 편향 앞의 −1은 모델을 "− b"로 정의했기 때문이에요(코드의 *(−1.)). XᵀΔ의 (i, j) 성분이 Σ<sub>t</sub> x<sub>i</sub>(t)δ<sub>j</sub>(t)라는 게 필기의 Q₁₁~Q₂₂ 계산이에요.</small></div>
+<p>은닉층이 하나라도 뉴런 수가 충분하면 연속함수를 원하는 정밀도로 근사할 수 있다는 것이 <b>보편 근사 정리</b>예요. XOR은 그 가장 작은 예예요. 다만 손실이 볼록하지 않아서 초기값에 따라 국소 최소에 갇힐 수 있어요(실습에서 가끔 학습이 안 되는 이유).</p></section>
+<nav class="pager" aria-label="이전 다음 장"><a href="ch03-logistic.html"><small>이전</small>3. 로지스틱 회귀</a><a class="nx" href="ch05-cnn.html"><small>다음</small>5. 합성곱 신경망(CNN)</a></nav>
+</article>
+<p class="foot">수업 필기와 교수님 실습 코드를 바탕으로 정리한 학습 노트예요. 정리와 실험 페이지 제작에 Claude(Anthropic)를 활용했어요. 실험 속 데이터는 설명용 예시예요.</p>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
